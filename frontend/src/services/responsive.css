@@ -1,0 +1,185 @@
+/* ===== TABLET (768px e abaixo) ===== */
+@media (max-width: 768px) {
+
+    /* Hero Section */
+    [style*="gridTemplateColumns: '1fr 1fr'"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Hero Left */
+    [style*="animation: fadeIn"] h1 {
+        font-size: 2.5rem !important;
+        line-height: 1.2 !important;
+    }
+
+    [style*="fontSize: '3.5rem'"] {
+        font-size: 2.5rem !important;
+    }
+
+    [style*="fontSize: '1.75rem'"] {
+        font-size: 1.3rem !important;
+    }
+
+    [style*="fontSize: '1.1rem'"] {
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+
+    /* CTAs */
+    [style*="gap: '1.5rem'"] {
+        gap: 1rem !important;
+        flex-direction: column !important;
+    }
+
+    /* Hero Visual */
+    [style*="maxWidth: '450px'"] {
+        max-width: 100% !important;
+        height: 350px !important;
+    }
+
+    /* Filter Section */
+    [style*="gap: '1rem'"] {
+        gap: 0.75rem !important;
+    }
+
+    /* Grid de Events */
+    [style*="gridTemplateColumns: 'repeat"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Navbar */
+    [style*="gap: '2rem'"] {
+        gap: 1rem !important;
+    }
+
+    /* Footer */
+    [style*="gridTemplateColumns: 'repeat(auto-fit'"] {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    [style*="justifyContent: 'space-between'"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}
+
+/* ===== MOBILE (480px e abaixo) ===== */
+@media (max-width: 480px) {
+
+    /* Hero Section */
+    [style*="minHeight: '100vh'"] {
+        min-height: auto !important;
+        padding: 1rem !important;
+    }
+
+    [style*="padding: '2rem'"] {
+        padding: 1rem !important;
+    }
+
+    /* Títulos */
+    [style*="fontSize: '3.5rem'"] {
+        font-size: 1.8rem !important;
+    }
+
+    [style*="fontSize: '1.75rem'"] {
+        font-size: 1.1rem !important;
+    }
+
+    [style*="fontSize: '1.5rem'"] {
+        font-size: 1.2rem !important;
+    }
+
+    [style*="fontSize: '4rem'"] {
+        font-size: 2.5rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Inputs */
+    [style*="minWidth: '250px'"] {
+        min-width: 100% !important;
+    }
+
+    /* Botões */
+    [style*="padding: '14px 40px'"] {
+        padding: 12px 24px !important;
+        width: 100% !important;
+    }
+
+    /* Grid de Events */
+    [style*="gridTemplateColumns: 'repeat(auto-fill'"] {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    /* Footer */
+    [style*="gridTemplateColumns: 'repeat(auto-fit'"] {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    [style*="display: 'flex'" i] {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+
+    /* Navbar Container */
+    [style*="maxWidth: '1400px'"] {
+        padding: 0 1rem !important;
+    }
+
+    /* Cards flutuantes */
+    [style*="padding: '16px 20px'"] {
+        padding: 12px 16px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Indicadores de slide */
+    [style*="gap: '0.75rem'"] {
+        gap: 0.5rem !important;
+    }
+
+    [style*="width: '10px'" i] {
+        width: 8px !important;
+        height: 8px !important;
+    }
+
+    /* Responsivo geral */
+    * {
+        font-size: 14px !important;
+    }
+
+    h1 {
+        font-size: 1.8rem !important;
+    }
+
+    h2 {
+        font-size: 1.3rem !important;
+    }
+
+    h3 {
+        font-size: 1.1rem !important;
+    }
+
+    button {
+        padding: 10px 20px !important;
+    }
+
+    a {
+        font-size: 0.95rem !important;
+    }
+}
+
+/* ===== VERY SMALL (320px) ===== */
+@media (max-width: 320px) {
+    [style*="fontSize: '1.8rem'"] {
+        font-size: 1.5rem !important;
+    }
+
+    [style*="padding: '1rem'"] {
+        padding: 0.75rem !important;
+    }
+
+    [style*="gap: '1rem'"] {
+        gap: 0.5rem !important;
+    }
+}
