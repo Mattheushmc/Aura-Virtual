@@ -12,11 +12,75 @@ const CreateEvent = () => {
     location: '',
     maxParticipants: ''
   })
+  const [showCustomCategory, setShowCustomCategory] = useState(false)
+  const [customCategory, setCustomCategory] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const predefinedCategories = [
+    'Tecnologia',
+    'Negócios',
+    'Educação',
+    'Arte',
+    'Esportes',
+    'Saúde',
+    'Música',
+    'Gastronomia',
+    'Turismo',
+    'Desenvolvimento Pessoal'
+  ]
+
+  const locations = [
+    'Online',
+    'Rio Branco, Acre',
+    'Maceió, Alagoas',
+    'Macapá, Amapá',
+    'Manaus, Amazonas',
+    'Salvador, Bahia',
+    'Fortaleza, Ceará',
+    'Brasília, Distrito Federal',
+    'Vitória, Espírito Santo',
+    'Goiânia, Goiás',
+    'São Luís, Maranhão',
+    'Cuiabá, Mato Grosso',
+    'Campo Grande, Mato Grosso do Sul',
+    'Belo Horizonte, Minas Gerais',
+    'Belém, Pará',
+    'João Pessoa, Paraíba',
+    'Curitiba, Paraná',
+    'Recife, Pernambuco',
+    'Teresina, Piauí',
+    'Rio de Janeiro, Rio de Janeiro',
+    'Natal, Rio Grande do Norte',
+    'Porto Alegre, Rio Grande do Sul',
+    'Porto Velho, Rondônia',
+    'Boa Vista, Roraima',
+    'Florianópolis, Santa Catarina',
+    'São Paulo, São Paulo',
+    'Aracaju, Sergipe',
+    'Palmas, Tocantins'
+  ]
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
+  }
+
+  const handleCategoryChange = (e) => {
+    const value = e.target.value
+    if (value === 'custom') {
+      setShowCustomCategory(true)
+      setFormData({ ...formData, category: '' })
+    } else {
+      setShowCustomCategory(false)
+      setFormData({ ...formData, category: value })
+      setCustomCategory('')
+    }
+  }
+
+  const handleCustomCategoryChange = (e) => {
+    const value = e.target.value
+    setCustomCategory(value)
+    setFormData({ ...formData, category: value })
   }
 
   const handleSubmit = async (e) => {
@@ -52,6 +116,7 @@ const CreateEvent = () => {
               onChange={handleChange}
               required
               style={styles.input}
+              placeholder="Nome do seu evento"
             />
           </div>
 
@@ -63,21 +128,41 @@ const CreateEvent = () => {
               onChange={handleChange}
               required
               style={{...styles.input, minHeight: '100px', resize: 'vertical'}}
+              placeholder="Descreva detalhadamente seu evento"
             />
           </div>
 
           <div style={styles.formGroup}>
             <label style={styles.label}>Categoria *</label>
-            <input
-              type="text"
-              name="category"
-              value={formData.category}
-              onChange={handleChange}
+            <select
+              value={showCustomCategory ? 'custom' : formData.category}
+              onChange={handleCategoryChange}
               required
               style={styles.input}
-              placeholder="Ex: Tecnologia, Negócios, Arte..."
-            />
+            >
+              <option value="">📂 Selecione uma categoria</option>
+              {predefinedCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+              <option value="custom">✏️ Criar categoria personalizada</option>
+            </select>
           </div>
+
+          {showCustomCategory && (
+            <div style={styles.formGroup}>
+              <label style={styles.label}>Nome da Categoria Personalizada *</label>
+              <input
+                type="text"
+                value={customCategory}
+                onChange={handleCustomCategoryChange}
+                required
+                style={styles.input}
+                placeholder="Ex: Workshop, Conferência, Meetup..."
+              />
+            </div>
+          )}
 
           <div style={styles.formGroup}>
             <label style={styles.label}>Data e Hora *</label>
@@ -93,15 +178,20 @@ const CreateEvent = () => {
 
           <div style={styles.formGroup}>
             <label style={styles.label}>Local *</label>
-            <input
-              type="text"
+            <select
               name="location"
               value={formData.location}
               onChange={handleChange}
               required
               style={styles.input}
-              placeholder="Ex: Online, São Paulo - SP..."
-            />
+            >
+              <option value="">📍 Selecione um local</option>
+              {locations.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div style={styles.formGroup}>
@@ -114,6 +204,7 @@ const CreateEvent = () => {
               required
               min="1"
               style={styles.input}
+              placeholder="Ex: 50"
             />
           </div>
 
@@ -167,19 +258,24 @@ const styles = {
   },
   input: {
     padding: '0.75rem',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '1rem'
+    border: '2px solid #e5e5e5',
+    borderRadius: '6px',
+    fontSize: '1rem',
+    fontFamily: 'inherit',
+    transition: 'border-color 0.3s ease',
+    outline: 'none'
   },
   button: {
     background: '#27ae60',
     color: 'white',
     border: 'none',
-    padding: '0.75rem',
-    borderRadius: '4px',
+    padding: '0.85rem',
+    borderRadius: '6px',
     fontSize: '1rem',
-    marginTop: '0.5rem',
-    cursor: 'pointer'
+    fontWeight: '600',
+    marginTop: '1rem',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease'
   }
 }
 

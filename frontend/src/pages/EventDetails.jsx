@@ -20,6 +20,7 @@ const EventDetails = () => {
     try {
       const response = await api.get(`/events/${id}`)
       setEvent(response.data)
+      console.log('Evento carregado:', response.data)
     } catch (error) {
       console.error('Erro ao buscar evento:', error)
     } finally {
@@ -44,7 +45,7 @@ const EventDetails = () => {
 
   const handleUnregister = async () => {
     try {
-      await api.delete(`/events/${id}/register`)
+      await api.post(`/events/${id}/unregister`)
       alert('Inscrição cancelada!')
       fetchEvent()
     } catch (error) {
@@ -80,11 +81,11 @@ const EventDetails = () => {
         <h1 style={styles.title}>{event.title}</h1>
         
         <div style={styles.info}>
-          <p><strong>📂 Categoria:</strong> {event.category}</p>
-          <p><strong>📍 Local:</strong> {event.location}</p>
-          <p><strong>📅 Data:</strong> {new Date(event.date).toLocaleString('pt-BR')}</p>
-          <p><strong>👤 Organizador:</strong> {event.organizer.name}</p>
-          <p><strong>👥 Participantes:</strong> {event.participants.length}/{event.maxParticipants}</p>
+          <p><strong>Categoria:</strong> {event.category}</p>
+          <p><strong>Local:</strong> {event.location}</p>
+          <p><strong>Data:</strong> {new Date(event.date).toLocaleString('pt-BR')}</p>
+          <p><strong>Organizador:</strong> {event.organizer.name}</p>
+          <p><strong>Participantes:</strong> {event.participants.length}/{event.maxParticipants}</p>
         </div>
 
         <div style={styles.description}>

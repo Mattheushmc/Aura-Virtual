@@ -89,6 +89,19 @@ router.post(
 router.get('/', eventController.getEvents);
 
 router.get(
+  '/my-events',
+  protect,
+  eventController.getUserEvents
+);
+
+router.get(
+  '/organizer/dashboard',
+  protect,
+  authorize('organizador', 'admin'),
+  eventController.getOrganizerDashboard
+);
+
+router.get(
   '/:id',
   idValidation,
   validate,
@@ -137,12 +150,4 @@ router.post(
   validate,
   eventController.addComment
 );
-
-router.get(
-  '/organizer/dashboard',
-  protect,
-  authorize('organizador', 'admin'),
-  eventController.getOrganizerDashboard
-);
-
 module.exports = router;

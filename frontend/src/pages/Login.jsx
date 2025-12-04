@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { Github } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 
 const Login = () => {
@@ -31,9 +32,8 @@ const Login = () => {
     try {
       console.log('Tentativa de Login por Email/Senha:', { email, role })
 
-      // Chama a função de login do contexto
       await login(email, password)
-      
+
       console.log('Login realizado com sucesso!')
       navigate('/dashboard')
     } catch (err) {
@@ -111,7 +111,7 @@ const Login = () => {
             }}
             disabled={loading}
           >
-            <span style={{ fontSize: '1.2rem' }}>🙋</span> GitHub
+            <Github size={18} color="currentColor" /> GitHub
           </button>
         </div>
 
@@ -251,7 +251,7 @@ const Login = () => {
                 </>
               ) : (
                 <>
-                  <span style={styles.githubIcon}>🙋</span>
+                  <Github size={20} color="white" />
                   Entrar com GitHub
                 </>
               )}
@@ -461,9 +461,6 @@ const styles = {
     color: 'white',
     border: 'none',
     ...socialButtonBase,
-  },
-  githubIcon: {
-    fontSize: '1.2rem'
   },
   footer: {
     textAlign: 'center',

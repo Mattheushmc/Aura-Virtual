@@ -158,11 +158,13 @@ exports.registerEvent = async (req, res) => {
       return res.status(404).json({ error: 'Evento não encontrado' });
     }
 
-    let inscription = await Inscription.findOne({ event: id, user: userId });
+    let inscription = await Inscription.findOne({ event: id, user: userId, status: 'confirmada' });
 
     if (inscription) {
       return res.status(400).json({ error: 'Você já está inscrito neste evento' });
     }
+
+    await Inscription.deleteOne({ event: id, user: userId, status: 'cancelada' });
 
     if (event.participants.length >= event.maxParticipants) {
       return res.status(400).json({ error: 'Evento cheio, não há mais vagas' });
@@ -216,7 +218,10 @@ exports.unregisterEvent = async (req, res) => {
     event.participants = event.participants.filter(p => p.toString() !== userId.toString());
     await event.save();
 
-    res.status(200).json({ message: 'Inscrição cancelada com sucesso' });
+    res.status(200).json({
+      message: 'Inscrição cancelada com sucesso',
+      event
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -272,9 +277,26 @@ exports.getOrganizerDashboard = async (req, res) => {
       totalEvents,
       totalParticipants,
       events,
-      inscriptions: inscriptions.filter(i => 
+      inscriptions: inscriptions.filter(i =>
         events.some(e => e._id.toString() === i.event._id.toString())
       )
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+exports.getUserEvents = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const events = await Event.find({ organizer: userId })
+      .populate('organizer', 'name email')
+      .populate('participants', 'name email')
+      .populate('comments');
+
+    res.status(200).json({
+      events
     });
   } catch (error) {
     res.status(500).json({ error: error.message });

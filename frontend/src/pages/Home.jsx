@@ -7,7 +7,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({
     category: '',
-    location: ''
+    search: ''
   })
   const [activeSlide, setActiveSlide] = useState(0)
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
@@ -62,11 +62,14 @@ const Home = () => {
 
   const fetchEvents = async () => {
     try {
+      setLoading(true)
       const params = {}
       if (filters.category) params.category = filters.category
-      if (filters.location) params.location = filters.location
+      if (filters.search) params.search = filters.search
       
+      console.log('Buscando eventos com filtros:', params)
       const response = await api.get('/events', { params })
+      console.log('Eventos encontrados:', response.data)
       setEvents(response.data.events)
     } catch (error) {
       console.error('Erro ao buscar eventos:', error)
@@ -138,10 +141,8 @@ const Home = () => {
 
   return (
     <div style={styles.pageWrapper}>
-      {/* Hero Section */}
       <section style={styles.hero}>
         <div style={getResponsiveHeroContainer()}>
-          {/* Left Side - Text Content */}
           <div style={{...styles.heroLeft, animation: `slideInLeft 0.8s ease-out`}}>
             <div style={styles.iconWrapper}>
               <span style={styles.icon}>{currentSlide.icon}</span>
@@ -165,7 +166,6 @@ const Home = () => {
               </Link>
             </div>
 
-            {/* Slide Indicators */}
             <div style={styles.indicators}>
               {heroSlides.map((_, index) => (
                 <button
@@ -180,7 +180,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Right Side - Visual */}
           <div style={getResponsiveHeroRight()}>
             <div style={{...styles.heroVisual, background: currentSlide.gradient, animation: `slideInRight 0.8s ease-out`}}>
               <div style={styles.visualContent}>
@@ -190,7 +189,7 @@ const Home = () => {
                 </div>
                 <div style={styles.floatingCard2}>
                   <span>👥</span>
-                  <p>{events.length} Participantes</p>
+                  <p>{events.length} Eventos</p>
                 </div>
                 <div style={styles.floatingCard3}>
                   <span>⭐</span>
@@ -202,27 +201,31 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Filter Section */}
       <section style={styles.filterSection}>
         <div style={getResponsiveFilterContainer()}>
           <input
             type="text"
-            placeholder="🔍 Buscar categoria..."
+            placeholder="🔍 Buscar por título..."
+            value={filters.search}
+            onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+            style={getResponsiveFilterInput()}
+          />
+          <select
             value={filters.category}
             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
             style={getResponsiveFilterInput()}
-          />
-          <input
-            type="text"
-            placeholder="📍 Buscar local..."
-            value={filters.location}
-            onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-            style={getResponsiveFilterInput()}
-          />
+          >
+            <option value="">📂 Todas as categorias</option>
+            <option value="Tecnologia">Tecnologia</option>
+            <option value="Negócios">Negócios</option>
+            <option value="Educação">Educação</option>
+            <option value="Arte">Arte</option>
+            <option value="Esportes">Esportes</option>
+            <option value="Saúde">Saúde</option>
+          </select>
         </div>
       </section>
 
-      {/* Loading State */}
       {loading && (
         <div style={styles.loadingContainer}>
           <div style={styles.loadingSpinner}></div>
@@ -230,7 +233,6 @@ const Home = () => {
         </div>
       )}
 
-      {/* Events Grid */}
       {!loading && (
         <section style={styles.eventsSection}>
           <div style={styles.eventsContainer}>
@@ -265,14 +267,8 @@ const EventCard = ({ event, index }) => {
   }
 
   const dateInfo = formatDate(event.date)
-
-  // CORREÇÃO APLICADA AQUI:
-  // Usar Optional Chaining (?.length) para acessar o comprimento do array 'participants'.
-  // Se 'event.participants' for undefined ou null, 'event.participants?.length' retornará undefined.
-  // O operador Nullish Coalescing (?? 0) então substitui 'undefined' por '0'.
   const participantCount = event.participants?.length ?? 0
-  const commentCount = event.comments?.length ?? 0 // Aplicado também para comments
-
+  const commentCount = event.comments?.length ?? 0
   const isFull = participantCount >= event.maxParticipants
 
   return (
@@ -309,13 +305,11 @@ const EventCard = ({ event, index }) => {
             <div style={styles.stat}>
               <span style={styles.statLabel}>Participantes</span>
               <span style={styles.statValue}>
-                {/* Usando participantCount corrigido */}
                 {participantCount}/{event.maxParticipants}
               </span>
             </div>
             <div style={styles.stat}>
               <span style={styles.statLabel}>Avaliações</span>
-              {/* Usando commentCount corrigido */}
               <span style={styles.statValue}>{commentCount}</span>
             </div>
           </div>
@@ -324,7 +318,6 @@ const EventCard = ({ event, index }) => {
             <div 
               style={{
                 ...styles.progressFill,
-                // Usando participantCount corrigido
                 width: `${(participantCount / event.maxParticipants) * 100}%`
               }}
             ></div>
