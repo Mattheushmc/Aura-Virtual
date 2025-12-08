@@ -45,7 +45,6 @@ export const AuthProvider = ({ children }) => {
       
       return user
     } catch (error) {
-      // IMPORTANTE: Re-lançar o erro para o Login.jsx capturar
       throw error
     }
   }
@@ -64,7 +63,6 @@ export const AuthProvider = ({ children }) => {
       
       return user
     } catch (error) {
-      // IMPORTANTE: Re-lançar o erro para o Register.jsx capturar
       throw error
     }
   }

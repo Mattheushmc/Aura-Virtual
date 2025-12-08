@@ -7,7 +7,7 @@ const Register = () => {
     name: '',
     email: '',
     password: '',
-    role: 'participante' // padrão participante
+    role: 'participante'
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -35,7 +35,6 @@ const Register = () => {
   }
 
   const handleGoogleRegister = () => {
-    // Salvar role escolhida temporariamente antes de ir pro Google
     localStorage.setItem('pendingRole', formData.role)
     window.location.href = 'http://localhost:5000/api/auth/google'
   }
@@ -111,12 +110,10 @@ const Register = () => {
           </button>
         </form>
 
-        {/* Separador */}
         <div style={styles.divider}>
           <span style={styles.dividerText}>OU</span>
         </div>
 
-        {/* Botão do Google */}
         <button
           type="button"
           onClick={handleGoogleRegister}

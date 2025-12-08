@@ -50,7 +50,6 @@ const AccessibilityToggle = () => {
         const newScreenReader = !screenReader
         setScreenReader(newScreenReader)
         if (newScreenReader) {
-            // Ativa anúncios para leitores de tela
             document.body.setAttribute('role', 'application')
             document.querySelectorAll('a, button').forEach(el => {
                 if (!el.getAttribute('aria-label')) {
@@ -156,7 +155,6 @@ const AccessibilityToggle = () => {
                 <div style={styles.menu}>
                     <h3 style={styles.title}>♿ Acessibilidade</h3>
 
-                    {/* Tamanho da fonte */}
                     <div style={styles.section}>
                         <label style={styles.label}>📝 Tamanho da Fonte</label>
                         <div style={styles.controls}>
@@ -184,7 +182,6 @@ const AccessibilityToggle = () => {
                         </div>
                     </div>
 
-                    {/* Contraste Alto */}
                     <div style={styles.section}>
                         <label style={styles.label}>
                             <input
@@ -198,7 +195,6 @@ const AccessibilityToggle = () => {
                         </label>
                     </div>
 
-                    {/* Fonte para Dislexia */}
                     <div style={styles.section}>
                         <label style={styles.label}>
                             <input
@@ -212,7 +208,6 @@ const AccessibilityToggle = () => {
                         </label>
                     </div>
 
-                    {/* Leitor de Tela */}
                     <div style={styles.section}>
                         <label style={styles.label}>
                             <input
@@ -226,7 +221,6 @@ const AccessibilityToggle = () => {
                         </label>
                     </div>
 
-                    {/* Indicador de Foco */}
                     <div style={styles.section}>
                         <label style={styles.label}>
                             <input
@@ -240,7 +234,6 @@ const AccessibilityToggle = () => {
                         </label>
                     </div>
 
-                    {/* Reduzir Animações */}
                     <div style={styles.section}>
                         <label style={styles.label}>
                             <input
@@ -254,7 +247,6 @@ const AccessibilityToggle = () => {
                         </label>
                     </div>
 
-                    {/* Reset */}
                     <button
                         onClick={resetAll}
                         style={styles.resetBtn}

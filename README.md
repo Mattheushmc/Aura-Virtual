@@ -1,6 +1,6 @@
-Sistema de Gerenciamento de Eventos Online
+# Sistema de Gerenciamento de Eventos Online #
 
-📋 Informações do Projeto
+# 📋 Informações do Projeto
 
 Aluno: Matheus Henrique Machado Cavalcanti
 
@@ -8,7 +8,7 @@ Disciplina: Backend
 
 Data de Entrega: [09/12/2025]
 
-📝 Descrição do Projeto
+# 📝 Descrição do Projeto
 
 Sistema completo para criação, gerenciamento e participação em eventos online ou presenciais. A aplicação oferece funcionalidades para administradores gerenciarem o sistema, organizadores criarem eventos e participantes se inscreverem e avaliarem eventos.
 
@@ -31,7 +31,7 @@ Recursos Principais
 ✅ Testes automatizados com Jest
 
 
-🛠️ Tecnologias Utilizadas
+# 🛠️ Tecnologias Utilizadas
 
 Backend:
 
@@ -69,7 +69,7 @@ React Router DOM
 
 Axios
 
-👥 Tipos de Usuários
+# 👥 Tipos de Usuários
 
 1. Admin
 
@@ -101,9 +101,9 @@ Adiciona comentários e avaliações
 
 Visualiza eventos disponíveis
 
-🔐 Autenticação
+# 🔐 Autenticação
 
-O sistema implementa 2 tipos de autenticação:
+O sistema implementa 3 tipos de autenticação:
 
 1. JWT (Token Bearer)
 
@@ -121,7 +121,9 @@ Login social via Google
 
 Integração com Passport.js
 
-📦 Instalação
+3. Github
+
+# 📦 Instalação
 
 Pré-requisitos
 
@@ -180,7 +182,7 @@ npm start
 
 O servidor estará rodando em http://localhost:5000
 
-🧪 Testes
+# 🧪 Testes
 
 Rodar todos os testes
 
@@ -212,7 +214,7 @@ Cobertura de Testes
 
 ✅ Validação: Campos obrigatórios, formato de dados
 
-🚀 API Endpoints
+# 🚀 API Endpoints
 
 Autenticação
 http
@@ -271,7 +273,8 @@ POST /api/events/:id/comments (Participante)
 
 GET /api/events/organizer/dashboard (Organizador)
 
-📁 Estrutura do Projeto
+# 📁 Estrutura do Projeto
+
 backend/
 ├── src/
 │   ├── models/
@@ -313,7 +316,7 @@ backend/
 ✅ Código no GitHub
 ✅ README documentado
 
-🔧 Configuração do Banco de Dados
+# 🔧 Configuração do Banco de Dados
 
 MongoDB Atlas (Cloud)
 Criar conta em mongodb.com/cloud/atlas
@@ -330,11 +333,12 @@ mongod
 # URI local
 MONGO_URI=mongodb://localhost:27017/eventos
 
-📚 Exemplos de Uso
+# 📚 Exemplos de Uso
 
 1. Registrar novo usuário
 
 javascript
+
 const response = await axios.post('http://localhost:5000/api/auth/register', {
   name: 'João Silva',
   email: 'joao@exemplo.com',
@@ -347,6 +351,7 @@ const token = response.data.token;
 2. Criar evento (Organizador)
 
 javascript
+
 const response = await axios.post(
   'http://localhost:5000/api/events',
   {
@@ -363,6 +368,7 @@ const response = await axios.post(
 );
 
 3. Inscrever em evento (Participante)
+
 javascript
 await axios.post(
   'http://localhost:5000/api/events/{eventId}/register',
@@ -372,7 +378,7 @@ await axios.post(
   }
 );
 
-🐛 Troubleshooting
+# 🐛 Troubleshooting
 
 Erro: "MONGO_URI não definido"
 Verificar se .env existe na raiz do projeto
@@ -395,23 +401,32 @@ bash
 # Limpar cache e reinstalar
 
 rm -rf node_modules package-lock.json
+
 npm install
+
 npm test
 
-📖 Documentação Adicional
+# 📖 Documentação Adicional
 
 Express.js
+
 MongoDB
+
 Mongoose
+
 JWT
+
 Jest
 
-👨‍💻 Autor
+# 👨‍💻 Autor
+
 Nome do Aluno: [Matheus Henrique]
+
 Email: [Mattheushmc@hotmail.com]
+
 GitHub: [https://github.com/Mattheushmc]
 
-📄 Licença
+# 📄 Licença
 
 Este projeto está sob licença ISC.
 

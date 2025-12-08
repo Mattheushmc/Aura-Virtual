@@ -16,20 +16,16 @@ const GoogleCallback = () => {
 
         if (token && refreshToken && userParam) {
             try {
-                // Decodificar dados do usuário
                 const user = JSON.parse(decodeURIComponent(userParam));
 
-                // Salvar no localStorage
                 localStorage.setItem('token', token);
                 localStorage.setItem('refreshToken', refreshToken);
                 localStorage.setItem('user', JSON.stringify(user));
 
-                // Configurar header do axios
                 api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
                 console.log('✅ Login com Google realizado!');
 
-                // Redirecionar e recarregar
                 setTimeout(() => {
                     navigate('/');
                     window.location.reload();

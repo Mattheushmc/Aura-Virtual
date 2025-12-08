@@ -21,7 +21,6 @@ const Navbar = () => {
       <nav style={styles.nav}>
         <div style={styles.container}>
 
-          {/* Logo */}
           <Link to="/" style={styles.logo}>
             <img
               src={logoImage}
@@ -31,7 +30,6 @@ const Navbar = () => {
             <span style={styles.logoText}>Aura Virtual</span>
           </Link>
 
-          {/* Desktop Menu */}
           <div style={styles.menuDesktop}>
             <Link to="/" style={styles.navLink}>Explorar</Link>
             <AccessibilityToggle />
@@ -73,7 +71,6 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             style={styles.mobileMenuBtn}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -82,8 +79,6 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
-
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <div style={styles.mobileMenu}>
           <Link to="/" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
