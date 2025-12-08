@@ -274,7 +274,7 @@ POST /api/events/:id/comments (Participante)
 GET /api/events/organizer/dashboard (Organizador)
 
 # 📁 Estrutura do Projeto
-
+```
 backend/
 ├── src/
 │   ├── models/
@@ -315,6 +315,7 @@ backend/
 ✅ API RESTful completa
 ✅ Código no GitHub
 ✅ README documentado
+```
 
 # 🔧 Configuração do Banco de Dados
 
