@@ -185,7 +185,7 @@ const Home = () => {
               <div style={styles.visualContent}>
                 <div style={styles.floatingCard1}>
                   <span>📅</span>
-                  <p>Próximos Eventos</p>
+                  <p>Próximos Eventos Abaixo</p>
                 </div>
                 <div style={styles.floatingCard2}>
                   <span>👥</span>

@@ -15,38 +15,58 @@ Sistema completo para criação, gerenciamento e participação em eventos onlin
 Recursos Principais
 
 ✅ CRUD completo de eventos
+
 ✅ Sistema de inscrição e cancelamento em eventos
+
 ✅ Listagem com filtros (categoria, data, busca)
+
 ✅ Sistema de comentários e avaliações
+
 ✅ Painel do organizador com dashboard
+
 ✅ Controle de três tipos de usuários (Admin, Organizador, Participante)
+
 ✅ Autenticação JWT + OAuth2 Google
+
 ✅ Testes automatizados com Jest
+
 
 🛠️ Tecnologias Utilizadas
 
 Backend:
 
 Node.js v18+
+
 Express.js ^4.18.2 - Framework web
+
 MongoDB com Mongoose ^8.0.0 - Banco de dados
+
 JWT (jsonwebtoken ^9.0.2) - Autenticação
+
 Passport + Google OAuth2 - Autenticação social
+
 bcryptjs ^2.4.3 - Hash de senhas
+
 express-validator ^7.0.1 - Validação de dados
+
 CORS ^2.8.5 - Controle de origem
 
 Testes:
 
 Jest ^29.7.0 - Framework de testes
+
 Supertest ^6.3.3 - Testes de API
+
 Nodemon ^3.0.1 - Desenvolvimento
 
 Frontend:
 
 React 18
+
 Vite
+
 React Router DOM
+
 Axios
 
 👥 Tipos de Usuários
@@ -54,22 +74,31 @@ Axios
 1. Admin
 
 Gerencia todos os eventos e usuários
+
 Pode deletar qualquer evento
+
 Pode gerenciar permissões de usuários
+
 Acesso total ao sistema
 
 2. Organizador
 
 Cria e edita seus próprios eventos
+
 Visualiza dashboard com inscrições
+
 Acompanha participantes confirmados
+
 Pode cancelar seus eventos
 
 3. Participante
 
 Se inscreve em eventos
+
 Cancela inscrições
+
 Adiciona comentários e avaliações
+
 Visualiza eventos disponíveis
 
 🔐 Autenticação
@@ -79,31 +108,41 @@ O sistema implementa 2 tipos de autenticação:
 1. JWT (Token Bearer)
 
 bash
+
 POST /api/auth/register
+
 POST /api/auth/login
+
 POST /api/auth/refresh
 
 2. OAuth2 - Google
 
 Login social via Google
+
 Integração com Passport.js
 
 📦 Instalação
 
 Pré-requisitos
+
 Node.js v18+
+
 MongoDB rodando localmente ou em cluster
+
 Credenciais Google OAuth2 (opcional)
 
 Passo 1: Clonar o repositório
 
 bash
+
 git clone https://github.com/seu-usuario/evento-online-backend.git
+
 cd evento-online-backend
 
 Passo 2: Instalar dependências
 
 bash
+
 npm install
 
 Passo 3: Configurar variáveis de ambiente
@@ -114,15 +153,23 @@ dotenv
 
 PORT=5000
 MONGO_URI=mongodb+srv://seu_usuario:sua_senha@cluster.mongodb.net/eventos?retryWrites=true&w=majority
+
 JWT_SECRET=sua_chave_secreta_super_segura_aqui_12345678901234567890
+
 JWT_REFRESH_SECRET=sua_chave_refresh_super_segura_aqui_12345678901234567890
+
 NODE_ENV=development
+
 GOOGLE_CLIENT_ID=seu_client_id.apps.googleusercontent.com
+
 GOOGLE_CLIENT_SECRET=seu_client_secret
+
 FRONTEND_URL=http://localhost:3000
 
 Passo 4: Executar o servidor
+
 bash
+
 # Modo desenvolvimento (com hot-reload)
 
 npm run dev
@@ -130,24 +177,39 @@ npm run dev
 # Modo produção
 
 npm start
+
 O servidor estará rodando em http://localhost:5000
 
 🧪 Testes
 
 Rodar todos os testes
+
 bash
+
 npm test
+
 Rodar testes de um arquivo específico
+
 bash
+
 npm test -- __tests__/auth.test.js
+
 npm test -- __tests__/events.test.js
+
 Rodar testes com cobertura
+
 bash
+
 npm test -- --coverage
+
 Cobertura de Testes
+
 ✅ Auth: Register, Login, Refresh Token
+
 ✅ Events: CRUD, Inscrição, Comentários
+
 ✅ Autorização: Verificação de permissões por role
+
 ✅ Validação: Campos obrigatórios, formato de dados
 
 🚀 API Endpoints
@@ -208,6 +270,7 @@ POST /api/events/:id/comments (Participante)
 }
 
 GET /api/events/organizer/dashboard (Organizador)
+
 📁 Estrutura do Projeto
 backend/
 ├── src/
@@ -237,6 +300,7 @@ backend/
 ├── .gitignore
 ├── package.json
 └── server.js
+
 ✅ Checklist de Requisitos
 ✅ Node.js no backend
 ✅ Dois tipos de autenticação (JWT + OAuth2 Google)
@@ -351,5 +415,5 @@ GitHub: [https://github.com/Mattheushmc]
 
 Este projeto está sob licença ISC.
 
-Última atualização: [01/12/2025]
+Última atualização: [08/12/2025]
 

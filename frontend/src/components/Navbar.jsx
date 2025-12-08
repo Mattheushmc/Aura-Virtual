@@ -2,6 +2,9 @@ import logoImage from '../assets/AuraVirtualIconB.png'
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
+import AccessibilityToggle from '../components/AccessibilityToggle'
+
+
 
 const Navbar = () => {
   const { user, logout } = useAuth()
@@ -31,6 +34,7 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div style={styles.menuDesktop}>
             <Link to="/" style={styles.navLink}>Explorar</Link>
+            <AccessibilityToggle />
 
             {user ? (
               <>
@@ -47,6 +51,7 @@ const Navbar = () => {
                     <Link to="/admin/events" style={styles.navLinkAdmin}>
                       ⚙️ Admin
                     </Link>
+                    
                   </>
                 )}
 
@@ -178,6 +183,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '2rem'
+    
   },
   navLink: {
     textDecoration: 'none',
